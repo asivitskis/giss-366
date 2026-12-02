@@ -40,6 +40,7 @@ parts:
       - file: book/create/09_dashboards_arcade
       - file: book/create/10_mobile_gis
       - file: book/create/11_spatiotemporal_data
+      - file: book/create/12_spatial_analysis
   - caption: Labs
     numbered: false
     maxdepth: 2
