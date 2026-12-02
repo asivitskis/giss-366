@@ -1,0 +1,1717 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>11. Spatial Analysis and Web GIS &#8212; WebMapping &amp; Web GIS</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'book/create/12_spatial_analysis';</script>
+    <link rel="canonical" href="https://asivitskis.github.io/giss-366/book/create/12_spatial_analysis.html" />
+    <link rel="icon" href="../../_static/fav.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Submission Instructions" href="../labs/instructions.html" />
+    <link rel="prev" title="10. Spatiotemporal Data" href="11_spatiotemporal_data.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="WebMapping & Web GIS - Home"/>
+    <script>document.write(`<img src="../../_static/logo.png" class="logo__image only-dark" alt="WebMapping & Web GIS - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../about/instructor.html">Instructor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/schedule.html">Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/textbooks.html">Textbooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/videos.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/acknowledgments.html">Acknowledgments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../software/overview.html">Software &amp; Tools Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software/arcgis_online.html">ArcGIS Online</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software/vscode.html">Visual Studio Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software/github.html">Git &amp; GitHub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software/qgis.html">QGIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software/leaflet.html">Leaflet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software/maplibre.html">MapLibre GL JS</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1 - WebGIS Foundations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../foundations/01_what_is_webgis.html">1. What is Web GIS?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../foundations/02_agol_publishing.html">2. ESRI and the ArcGIS Online Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../foundations/03_open_web_standards.html">3. Open Web Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../foundations/04_web_fundamentals.html">4. Web Language Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../foundations/05_javascript_leaflet.html">5. JavaScript &amp; Leaflet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../foundations/06_javascript_maplibre.html">6. MapLibre GL JS</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2 - WebGIS Development</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="08_experience_builder.html">7. ArcGIS Experience Builder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_dashboards_arcade.html">8. ArcGIS Dashboards and Arcade</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_mobile_gis.html">9. Mobile GIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_spatiotemporal_data.html">10. Spatiotemporal Data</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">11. Spatial Analysis and Web GIS</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../labs/instructions.html">Submission Instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab_00.html">Lab 0</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab_01_agol.html">Lab 1</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab_02_geoserver.html">Lab 2</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab_03_weblanguages.html">Lab 3</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab_04_javascript_leaflet.html">Lab 4</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab_05_javascript_maplibre.html">Lab 5</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab_06_experience_builder.html">Lab 6</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab_07_dashboards_arcade.html">Lab 7</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Final Project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../final-project/00-project-overview.html">Final Project: Public Web GIS Inquiry</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/asivitskis/giss-366/main?urlpath=tree/book/create/12_spatial_analysis.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="../../_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/asivitskis/giss-366/blob/main/book/create/12_spatial_analysis.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/asivitskis/giss-366" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/asivitskis/giss-366/edit/main/book/create/12_spatial_analysis.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/asivitskis/giss-366/issues/new?title=Issue%20on%20page%20%2Fbook/create/12_spatial_analysis.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/book/create/12_spatial_analysis.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Spatial Analysis and Web GIS</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">11.1. Learning Objectives</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-week-at-a-glance">11.1.1. The Week at a Glance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-use-this-page">11.1.2. How to Use This Page</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-tracing-source-to-sink">11.2. Warm-Up: Tracing Source to Sink</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#three-tasks">11.2.1. Three Tasks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-was-river-runner-built">11.2.2. How Was River Runner Built?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#web-gis-is-more-than-mapping">11.3. Web GIS Is More Than Mapping</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-analysis-and-spatial-data-science">11.3.1. Spatial Analysis and Spatial Data Science</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-do-the-tools-live">11.3.2. Where Do the Tools Live?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arcgis-online-tools-and-custom-tools-in-enterprise">11.3.3. ArcGIS Online Tools and Custom Tools in Enterprise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-living-atlas-helps">11.3.4. The Living Atlas Helps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-four-step-workflow-in-arcgis-online">11.3.5. The Four-Step Workflow in ArcGIS Online</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geoai-and-machine-learning">11.4. GeoAI and Machine Learning</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-studies">11.4.1. Case Studies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ethical-questions">11.4.2. Ethical Questions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-modeling-and-cartographic-models">11.5. Spatial Modeling and Cartographic Models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scenario-1-invasive-species-mapping">11.5.1. Scenario 1: Invasive Species Mapping</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#this-is-a-spatial-modeling-problem">11.5.2. This Is a Spatial Modeling Problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-esri-solves-it-summarize-nearby">11.5.3. How Esri Solves It: Summarize Nearby</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parameter-test">11.5.4. The Parameter Test</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scenario-2-conservation-planning">11.5.5. Scenario 2: Conservation Planning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-find-the-right-analysis-tool">11.5.6. How to Find the Right Analysis Tool</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-big-idea-where-did-the-analysis-run">11.6. The Big Idea: Where Did the Analysis Run?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-costs-of-spatial-analysis">11.6.1. The Costs of Spatial Analysis</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#turf-js-analysis-in-the-browser">11.7. Turf.js: Analysis in the Browser</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#esri-tools-and-their-turf-matches">11.7.1. Esri Tools and Their Turf Matches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-four-demo-files">11.7.2. The Four Demo Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-example-4-by-its-five-steps">11.7.3. Reading Example 4 by Its Five Steps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-turf-right-here">11.7.4. Try Turf Right Here</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-buffer-a-point">11.7.4.1. Step 1: Buffer a Point</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-buffer-clip-and-measure">11.7.4.2. Step 2: Buffer, Clip, and Measure</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#break-it-on-purpose">11.7.4.3. Break It on Purpose</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-turf-problems">11.7.5. Common Turf Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#publishing-with-github-pages-optional">11.7.6. Publishing with GitHub Pages (Optional)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assumptions-built-into-every-choice">11.8. Assumptions Built into Every Choice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-10-spatial-analysis-with-web-gis">11.9. Lab 10: Spatial Analysis with Web GIS</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-steps">11.9.1. The Steps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-a-checkpoints">11.9.2. Part A Checkpoints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-turn-in">11.9.3. What to Turn In</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-policy">11.9.4. AI Policy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#field-notes-for-troubleshooting">11.9.5. Field Notes for Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#final-project-check-in">11.10. Final Project Check-In</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exit-ticket">11.10.1. Exit Ticket</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#readings-resources">11.11. Readings &amp; Resources</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for-lab-10">11.11.1. For Lab 10</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-from-this-week">11.11.2. Examples from This Week</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-analysis-tools">11.11.3. Finding Analysis Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-references">11.11.4. Code References</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="spatial-analysis-and-web-gis">
+<h1><span class="section-number">11. </span>Spatial Analysis and Web GIS<a class="headerlink" href="#spatial-analysis-and-web-gis" title="Link to this heading">#</a></h1>
+<p><strong>Week 12 | Lecture + Lab 10: Asking Questions with Spatial Analysis</strong></p>
+<hr class="docutils" />
+<p>A map shows where things are. Spatial analysis answers questions about them: How close is this to that? How much of one thing sits near another? Where do two layers overlap? This week you trace a raindrop downstream, run a real analysis in ArcGIS Online, and then see the same buffer idea written in a few lines of Turf.js code. You finish by weighing what each approach costs and who it leaves out.</p>
+<section id="learning-objectives">
+<h2><span class="section-number">11.1. </span>Learning Objectives<a class="headerlink" href="#learning-objectives" title="Link to this heading">#</a></h2>
+<p>By the end of this unit, you will be able to:</p>
+<ul class="simple">
+<li><p>Name six kinds of questions that spatial analysis can answer in Web GIS</p></li>
+<li><p>Compare ArcGIS Online analysis tools with custom web tools in ArcGIS Enterprise</p></li>
+<li><p>Explain classification, clustering, and prediction as three uses of machine learning, and consider ethical questions about GeoAI</p></li>
+<li><p>Sketch a cartographic model as a flowchart of layers, operations, and arrows</p></li>
+<li><p>Explain what a credit estimate and a parameter test tell you about an analysis</p></li>
+<li><p>Describe Turf.js as a library that takes GeoJSON in and gives GeoJSON out, and match three Turf functions to Esri tools</p></li>
+<li><p>Explain where an analysis ran, what went in, and which operation changed it</p></li>
+</ul>
+<section id="the-week-at-a-glance">
+<h3><span class="section-number">11.1.1. </span>The Week at a Glance<a class="headerlink" href="#the-week-at-a-glance" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Meeting</p></th>
+<th class="head"><p>Focus</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Tuesday</strong></p></td>
+<td><p>Intro to spatial analysis in Web GIS: River Runner, analysis tools in ArcGIS Online, GeoAI and ethics</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Wednesday</strong></p></td>
+<td><p>Optional practice (ungraded): analysis in Map Viewer and the Turf.js tutorials</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Thursday</strong></p></td>
+<td><p>Hands on: spatial modeling scenarios, the Lab 10 launch, a first look at Turf.js, and the final project plan</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Lab 10</strong></p></td>
+<td><p>Spatial Analysis with Web GIS: an ArcGIS Online analysis and web app (required), with an optional Turf.js build</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong>Guiding question for the week: How can we use spatial analysis to get insight from data in a Web GIS?</strong></p>
+</div></blockquote>
+<p>Two follow-up questions to carry with you: What does it cost to run an analysis, and who pays? What happens when you do not have access to Esri products or enough credits?</p>
+</section>
+<section id="how-to-use-this-page">
+<h3><span class="section-number">11.1.2. </span>How to Use This Page<a class="headerlink" href="#how-to-use-this-page" title="Link to this heading">#</a></h3>
+<p>This page holds the concepts for the week. The step-by-step instructions are on the <strong>Lab 10 page</strong>. The Turf.js section near the end has code you can edit and re-run. We did not have time to cover Turf.js in depth in class, so it is an extension. Come back to it if you want to use open source tools in your final project.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="warm-up-tracing-source-to-sink">
+<h2><span class="section-number">11.2. </span>Warm-Up: Tracing Source to Sink<a class="headerlink" href="#warm-up-tracing-source-to-sink" title="Link to this heading">#</a></h2>
+<p>Picture a raindrop landing right outside your front door. Where would it end up? Assume none of it evaporates.</p>
+<section id="three-tasks">
+<h3><span class="section-number">11.2.1. </span>Three Tasks<a class="headerlink" href="#three-tasks" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Draw your guess.</strong> In Esri MapMaker, use the sketch tool to draw the path from the source (the start) to the sink (the end).</p></li>
+<li><p><strong>Check it.</strong> Open <a class="reference external" href="https://river-runner.samlearner.com/">River Runner</a> and drop a raindrop at the same spot.</p></li>
+<li><p><strong>Compare.</strong> How close was your line? What new questions come up?</p></li>
+</ol>
+</section>
+<section id="how-was-river-runner-built">
+<h3><span class="section-number">11.2.2. </span>How Was River Runner Built?<a class="headerlink" href="#how-was-river-runner-built" title="Link to this heading">#</a></h3>
+<p>River Runner is a JavaScript web app built on Mapbox GL JS. Here is the workflow behind each click:</p>
+<ol class="arabic simple">
+<li><p>The app uses Mapbox terrain (a digital elevation model, or DEM) for the 3D ground.</p></li>
+<li><p>It <strong>snaps your click</strong> to the nearest flowline.</p></li>
+<li><p>It calls the <strong>USGS NLDI API</strong> to get the downstream path.</p></li>
+<li><p>It uses <strong>NHDPlus</strong> data for river names.</p></li>
+<li><p>It draws the path and moves the camera along it with the FreeCamera API.</p></li>
+</ol>
+<p>Notice that this is a web app with an analysis inside it. The user does not run a tool. The app runs one for them. That is a good model for what you build in Lab 10.</p>
+<p>You can read the builder’s own story in <a class="reference external" href="https://www.mapbox.com/blog/river-runner-how-i-built-it">River Runner: How I Built It</a>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="web-gis-is-more-than-mapping">
+<h2><span class="section-number">11.3. </span>Web GIS Is More Than Mapping<a class="headerlink" href="#web-gis-is-more-than-mapping" title="Link to this heading">#</a></h2>
+<p>Web GIS lets people ask questions of data, not only look at it. The textbook, <em>Getting to Know Web GIS</em> (fifth edition), groups these questions into six kinds:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind of question</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Understanding and measuring places</strong></p></td>
+<td><p>What are the people and land like here?</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Determining how places are related</strong></p></td>
+<td><p>What is near what? What overlaps?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Finding the best locations</strong></p></td>
+<td><p>Where should a new park go?</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Detecting and quantifying patterns</strong></p></td>
+<td><p>Are fires clustered? Where are the hot spots?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Making predictions</strong></p></td>
+<td><p>Where is habitat likely to occur?</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Directions, routing, and logistics</strong></p></td>
+<td><p>What is the fastest route?</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="spatial-analysis-and-spatial-data-science">
+<h3><span class="section-number">11.3.1. </span>Spatial Analysis and Spatial Data Science<a class="headerlink" href="#spatial-analysis-and-spatial-data-science" title="Link to this heading">#</a></h3>
+<p><strong>Spatial analysis</strong> uses methods and algorithms to pull deeper meaning from data. <strong>Spatial data science</strong> goes further and includes machine learning and deep learning. Doing this on the web means more people can find patterns and trends without owning special software.</p>
+</section>
+<section id="where-do-the-tools-live">
+<h3><span class="section-number">11.3.2. </span>Where Do the Tools Live?<a class="headerlink" href="#where-do-the-tools-live" title="Link to this heading">#</a></h3>
+<p>ArcGIS offers analysis through web tools that different clients can call.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Web tools</p></th>
+<th class="head"><p>What they are for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Standard tools</strong></p></td>
+<td><p>Everyday analysis on standard-sized data</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GeoAnalytics tools</strong></p></td>
+<td><p>Big vector data</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Raster analysis tools</strong></p></td>
+<td><p>Imagery and other rasters</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Custom web tools</strong></p></td>
+<td><p>Your own ModelBuilder or Python work, published as a geoprocessing service</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The clients that use them include Map Viewer, Experience Builder, Insights, ArcGIS Pro, ArcGIS Notebooks, and the ArcGIS API for Python and JavaScript.</p>
+</section>
+<section id="arcgis-online-tools-and-custom-tools-in-enterprise">
+<h3><span class="section-number">11.3.3. </span>ArcGIS Online Tools and Custom Tools in Enterprise<a class="headerlink" href="#arcgis-online-tools-and-custom-tools-in-enterprise" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p><strong>ArcGIS Online analysis tools</strong></p></th>
+<th class="head"><p><strong>Custom web tools (ArcGIS Enterprise)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Who makes them</strong></p></td>
+<td><p>Esri creates and hosts them</p></td>
+<td><p>Your organization creates and hosts them</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Difficulty</strong></p></td>
+<td><p>Low. Ready to use</p></td>
+<td><p>Higher. Needs ModelBuilder, Python, or other scripts</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Who uses them</strong></p></td>
+<td><p>Professionals and non-professionals</p></td>
+<td><p>Professionals who provide tools and services</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data provided</strong></p></td>
+<td><p>Yes, and you can add your own</p></td>
+<td><p>No data included</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Cost</strong></p></td>
+<td><p>Uses credits</p></td>
+<td><p>No credits, but the organization pays to buy and host the software</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-living-atlas-helps">
+<h3><span class="section-number">11.3.4. </span>The Living Atlas Helps<a class="headerlink" href="#the-living-atlas-helps" title="Link to this heading">#</a></h3>
+<p>Desktop GIS depends on the data you already have. Web GIS does not have to. Your analysis can use layers from the <strong>Living Atlas of the World</strong>, so you can start with very little of your own data.</p>
+</section>
+<section id="the-four-step-workflow-in-arcgis-online">
+<h3><span class="section-number">11.3.5. </span>The Four-Step Workflow in ArcGIS Online<a class="headerlink" href="#the-four-step-workflow-in-arcgis-online" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Prepare data</strong> (optional if you use only Esri data)</p></li>
+<li><p><strong>Add it to a map</strong> (optional for the same reason)</p></li>
+<li><p><strong>Perform the analysis</strong></p></li>
+<li><p><strong>Review and interpret the results</strong></p></li>
+</ol>
+<p>Step 4 matters most. A tool will always give you an answer. It is your job to decide if the answer makes sense.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="geoai-and-machine-learning">
+<h2><span class="section-number">11.4. </span>GeoAI and Machine Learning<a class="headerlink" href="#geoai-and-machine-learning" title="Link to this heading">#</a></h2>
+<p>ArcGIS uses machine learning for three kinds of tasks:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Classification</strong></p></td>
+<td><p>Decides which category something belongs to</p></td>
+<td><p>Is this pixel forest or farmland?</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Clustering</strong></p></td>
+<td><p>Groups observations with similar values or locations</p></td>
+<td><p>Which neighborhoods look alike?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Prediction</strong></p></td>
+<td><p>Uses what is known to estimate what is unknown</p></td>
+<td><p>Where is habitat likely to occur?</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Deep learning</strong> is a part of machine learning that uses neural networks. It is common in computer vision, language processing, and speech recognition. In ArcGIS, the <code class="docutils literal notranslate"><span class="pre">arcgis.learn</span></code> module in the Python API supports deep learning.</p>
+<section id="case-studies">
+<h3><span class="section-number">11.4.1. </span>Case Studies<a class="headerlink" href="#case-studies" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Amazon Mine Watch.</strong> AI classification used to find mining in satellite imagery.</p></li>
+<li><p><strong>Imperiled species.</strong> NatureServe used a machine learning method called random forest to model habitat for 2,216 species in the United States. The model used population records and environmental predictors such as terrain, climate, land cover, soils, and hydrology.</p></li>
+<li><p><strong>Road cracks.</strong> A deep learning model trained on labeled photos found cracks in dashcam video. The results gave locations, types, and severity, so crews could plan repairs.</p></li>
+<li><p><strong>Damaged insulators.</strong> Georgia Power flew drones along its power lines and trained a model to find damaged insulators in hundreds of thousands of photos. The locations were saved to a feature layer to guide field repairs.</p></li>
+</ul>
+</section>
+<section id="ethical-questions">
+<h3><span class="section-number">11.4.2. </span>Ethical Questions<a class="headerlink" href="#ethical-questions" title="Link to this heading">#</a></h3>
+<p>In class we looked at the road crack example. Benefits we named: data gets collected more often, there is a record to check against, and more cracks get fixed. Then we asked what else to question:</p>
+<ul class="simple">
+<li><p>How much more data is collected than shared? How close does this come to surveillance?</p></li>
+<li><p>Is the model correct, or is it wasting resources?</p></li>
+<li><p>Where is the data stored? How secure is it? Who can see it?</p></li>
+<li><p>How is the data processed?</p></li>
+</ul>
+<p>These questions apply to any GeoAI tool you use or build.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="spatial-modeling-and-cartographic-models">
+<h2><span class="section-number">11.5. </span>Spatial Modeling and Cartographic Models<a class="headerlink" href="#spatial-modeling-and-cartographic-models" title="Link to this heading">#</a></h2>
+<section id="scenario-1-invasive-species-mapping">
+<h3><span class="section-number">11.5.1. </span>Scenario 1: Invasive Species Mapping<a class="headerlink" href="#scenario-1-invasive-species-mapping" title="Link to this heading">#</a></h3>
+<p>You work as an agriculture official in the Marlborough region of New Zealand. Campers can pick up Nassella tussock seeds on their clothes and gear, then carry them to new places. If the weed grows near commercial campgrounds, you can help campers spot it and avoid it.</p>
+<p>You have two hosted layers on ArcGIS Online:</p>
+<ul class="simple">
+<li><p>A <strong>point layer</strong> of commercial campgrounds</p></li>
+<li><p>A <strong>polygon layer</strong> of the known range of Nassella tussock</p></li>
+</ul>
+<p><strong>Objective:</strong> Build a web app that shows how much Nassella tussock (in hectares) grows within 1.5 km of each campground. The app will help set priority campsites for invasive species management.</p>
+</section>
+<section id="this-is-a-spatial-modeling-problem">
+<h3><span class="section-number">11.5.2. </span>This Is a Spatial Modeling Problem<a class="headerlink" href="#this-is-a-spatial-modeling-problem" title="Link to this heading">#</a></h3>
+<p>A <strong>spatial model</strong> shows a process or pattern as a set of GIS layers and operations. A <strong>cartographic model</strong> is a workflow of ordered map operations, acting on data, that records a spatial decision. People often draw them as flowcharts.</p>
+<p>In class you sketched one in <a class="reference external" href="http://Draw.io">Draw.io</a>:</p>
+<ul class="simple">
+<li><p>One shape for <strong>layers</strong> (the data)</p></li>
+<li><p>A different shape for <strong>operations</strong> (the tools)</p></li>
+<li><p><strong>Arrows</strong> to show the order</p></li>
+</ul>
+<p>For Scenario 1, your flowchart should show campgrounds and tussock as inputs, a buffer or distance step, an area step, and a final result layer.</p>
+</section>
+<section id="how-esri-solves-it-summarize-nearby">
+<h3><span class="section-number">11.5.3. </span>How Esri Solves It: Summarize Nearby<a class="headerlink" href="#how-esri-solves-it-summarize-nearby" title="Link to this heading">#</a></h3>
+<p>The ArcGIS Online tool <strong>Summarize Nearby</strong> does the buffer, the overlay, and the area math in one step. The workflow in Map Viewer:</p>
+<ol class="arabic simple">
+<li><p>Find the tool and read what it can do</p></li>
+<li><p>Set the <strong>input parameters</strong> (the campgrounds, the tussock layer, 1.5 km, and the statistics you want)</p></li>
+<li><p>Click <strong>Estimate credits</strong> before you run it</p></li>
+<li><p>Run it and check the new result layer</p></li>
+<li><p><strong>Filter and symbolize</strong> the output</p></li>
+<li><p><strong>Build and publish</strong> a web app with a map and a chart</p></li>
+</ol>
+</section>
+<section id="the-parameter-test">
+<h3><span class="section-number">11.5.4. </span>The Parameter Test<a class="headerlink" href="#the-parameter-test" title="Link to this heading">#</a></h3>
+<p>A good analyst never trusts a single run. Run the tool again with a different distance and write down what changed. In Lab 10 you record the distance, the estimated credits, and the result for one campground, for two different distances.</p>
+</section>
+<section id="scenario-2-conservation-planning">
+<h3><span class="section-number">11.5.5. </span>Scenario 2: Conservation Planning<a class="headerlink" href="#scenario-2-conservation-planning" title="Link to this heading">#</a></h3>
+<p>You work for a restoration company that helps landowners restore streambanks damaged by farming. These projects can also create nutrient banking and carbon offset opportunities. The company needs a way to show landowners different conservation area options around streams inside their parcels.</p>
+<ul class="simple">
+<li><p>What analysis tool would you use?</p></li>
+<li><p>What would the landowner be able to change?</p></li>
+</ul>
+<p>Keep this scenario in mind for the Turf.js section. It is the idea behind Example 4.</p>
+</section>
+<section id="how-to-find-the-right-analysis-tool">
+<h3><span class="section-number">11.5.6. </span>How to Find the Right Analysis Tool<a class="headerlink" href="#how-to-find-the-right-analysis-tool" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Read blogs and documentation, such as Esri’s <a class="reference external" href="https://www.esri.com/about/newsroom/arcnews/map-viewer-in-arcgis-online-gets-new-spatial-analysis-tools">Map Viewer analysis tools article</a> and the <a class="reference external" href="https://pro.arcgis.com/en/pro-app/3.5/help/analysis/geoprocessing/basics/find-geoprocessing-tools.htm">Find geoprocessing tools</a> page</p></li>
+<li><p>Explore the analysis tutorials on <a class="reference external" href="https://learn.arcgis.com/en/paths/data-analysis/">Esri’s Learn ArcGIS data analysis path</a></p></li>
+<li><p>Take more GIS courses and keep practicing</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="the-big-idea-where-did-the-analysis-run">
+<h2><span class="section-number">11.6. </span>The Big Idea: Where Did the Analysis Run?<a class="headerlink" href="#the-big-idea-where-did-the-analysis-run" title="Link to this heading">#</a></h2>
+<p>Every analysis has a place where the math happens. That place changes who can rerun it, what it costs, and what an app can do.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p><strong>Esri (Map Viewer)</strong></p></th>
+<th class="head"><p><strong>Open source (Turf.js and MapLibre)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Where it runs</strong></p></td>
+<td><p>On Esri’s servers</p></td>
+<td><p>In the viewer’s browser</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>What the app does</strong></p></td>
+<td><p>Presents the results</p></td>
+<td><p><strong>Is</strong> the analysis</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Cost</strong></p></td>
+<td><p>Credits</p></td>
+<td><p>Free</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Who can rerun it</strong></p></td>
+<td><p>Someone with the right account and credits</p></td>
+<td><p>Anyone who opens the page</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>What it costs you</strong></p></td>
+<td><p>Money, and less control</p></td>
+<td><p>Skill and setup time</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You can also ask three questions of any analysis, in any tool. When a result surprises you, one of these is the reason.</p>
+<ol class="arabic simple">
+<li><p><strong>What went in?</strong> Which layers, and which filters or settings?</p></li>
+<li><p><strong>What operation changed it?</strong> Filter, buffer, intersect, or area?</p></li>
+<li><p><strong>Where was the answer calculated, and who can rerun it?</strong></p></li>
+</ol>
+<section id="the-costs-of-spatial-analysis">
+<h3><span class="section-number">11.6.1. </span>The Costs of Spatial Analysis<a class="headerlink" href="#the-costs-of-spatial-analysis" title="Link to this heading">#</a></h3>
+<p>Money is one cost. There are others.</p>
+<ul class="simple">
+<li><p><strong>Credits.</strong> The Estimate credits button shows the cost before you run a tool. A bigger distance or more features can raise it.</p></li>
+<li><p><strong>Access.</strong> Who has a Publisher role? Who has credits?</p></li>
+<li><p><strong>Skill.</strong> Open source tools are free to use, but you need to know how to use them.</p></li>
+<li><p><strong>Time and trust.</strong> Someone has to check that the result is right.</p></li>
+</ul>
+<p><strong>Think about it:</strong> a small nonprofit has no ArcGIS credits and one volunteer who knows some JavaScript. Which tool would you suggest, and what would you warn them about?</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="turf-js-analysis-in-the-browser">
+<h2><span class="section-number">11.7. </span>Turf.js: Analysis in the Browser<a class="headerlink" href="#turf-js-analysis-in-the-browser" title="Link to this heading">#</a></h2>
+<p><strong><a class="reference external" href="https://turfjs.org/">Turf.js</a></strong> is a free, open source JavaScript library for spatial analysis. It runs in the browser, with no server and no credits. <strong>MapLibre</strong> draws the output.</p>
+<blockquote>
+<div><p><strong>The key idea: Turf takes GeoJSON in and gives GeoJSON out. MapLibre draws GeoJSON.</strong></p>
+</div></blockquote>
+<section id="esri-tools-and-their-turf-matches">
+<h3><span class="section-number">11.7.1. </span>Esri Tools and Their Turf Matches<a class="headerlink" href="#esri-tools-and-their-turf-matches" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Esri (Map Viewer)</p></th>
+<th class="head"><p>Turf.js</p></th>
+<th class="head"><p>Question it answers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Create Buffers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turf.buffer</span></code></p></td>
+<td><p>What is within X distance of this?</p></td>
+</tr>
+<tr class="row-odd"><td><p>Summarize Nearby</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turf.buffer</span></code> + <code class="docutils literal notranslate"><span class="pre">turf.intersect</span></code> + <code class="docutils literal notranslate"><span class="pre">turf.area</span></code></p></td>
+<td><p>How much of one layer is within X distance of another?</p></td>
+</tr>
+<tr class="row-even"><td><p>Overlay Layers (Intersect)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turf.intersect</span></code></p></td>
+<td><p>Where do these layers overlap?</p></td>
+</tr>
+<tr class="row-odd"><td><p>Statistics in the result layer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turf.area</span></code></p></td>
+<td><p>How much?</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimated credits</p></td>
+<td><p>Free, runs in your browser</p></td>
+<td><p>What does it cost, and who pays?</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-four-demo-files">
+<h3><span class="section-number">11.7.2. </span>The Four Demo Files<a class="headerlink" href="#the-four-demo-files" title="Link to this heading">#</a></h3>
+<p>The demo repository, <a class="reference external" href="https://github.com/asivitskis/GISS366-Turfjs-MapLibre-Demo">GISS366-Turfjs-MapLibre-Demo</a>, holds four HTML files. These were shown in class and are optional for Lab 10.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>What it shows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turf_ex1_measure.html</span></code></p></td>
+<td><p>Click points to draw a line. <code class="docutils literal notranslate"><span class="pre">turf.length</span></code> reports the distance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">turf_ex2_pt_buffer.html</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turf.buffer</span></code> around one point</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turf_ex3_line_buffer.html</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turf.buffer</span></code> around a flow line near Hurley, NM</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">turf_ex4_buffer_app.html</span></code></p></td>
+<td><p>A buffer app with a slider. <code class="docutils literal notranslate"><span class="pre">turf.intersect</span></code> clips the buffer to a parcel and <code class="docutils literal notranslate"><span class="pre">turf.area</span></code> reports acres</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Example 4 is the one to study. Try it here, then use the <strong><a class="reference external" href="https://asivitskis.github.io/GISS366-Turfjs-MapLibre-Demo/turf_ex4_buffer_app.html">direct link</a></strong> if your browser blocks the embed.</p>
+<iframe src="https://asivitskis.github.io/GISS366-Turfjs-MapLibre-Demo/turf_ex4_buffer_app.html" title="Riparian Buffer Explorer" width="100%" height="650" style="border:1px solid #999;" allowfullscreen></iframe>
+</section>
+<section id="reading-example-4-by-its-five-steps">
+<h3><span class="section-number">11.7.3. </span>Reading Example 4 by Its Five Steps<a class="headerlink" href="#reading-example-4-by-its-five-steps" title="Link to this heading">#</a></h3>
+<p>The script in Example 4 is numbered 1 to 5.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. CONFIG</strong></p></td>
+<td><p>The settings you edit: title, question, slider range, and colors</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Data</strong></p></td>
+<td><p>A parcel and a stream, written as GeoJSON</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. <code class="docutils literal notranslate"><span class="pre">runAnalysis()</span></code></strong></p></td>
+<td><p>The Turf part. Two calls do the work</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. Map</strong></p></td>
+<td><p>Creates the MapLibre map and its layers</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>5. <code class="docutils literal notranslate"><span class="pre">update()</span></code></strong></p></td>
+<td><p>Runs every time the slider moves. Sends new results to the map and the text</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Step 3 is only two Turf calls:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">fullBuffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">turf</span><span class="p">.</span><span class="nx">buffer</span><span class="p">(</span><span class="nx">stream</span><span class="p">,</span><span class="w"> </span><span class="nx">widthMeters</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">units</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;meters&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">clipped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">turf</span><span class="p">.</span><span class="nx">intersect</span><span class="p">(</span><span class="nx">turf</span><span class="p">.</span><span class="nx">featureCollection</span><span class="p">([</span><span class="nx">parcel</span><span class="p">,</span><span class="w"> </span><span class="nx">fullBuffer</span><span class="p">]));</span>
+</pre></div>
+</div>
+<p>The first call grows the stream into a polygon. The second keeps only the part inside the parcel. Then <code class="docutils literal notranslate"><span class="pre">turf.area</span></code> measures it. Each time the slider moves, Turf makes new GeoJSON and the page hands it to the map with <code class="docutils literal notranslate"><span class="pre">setData()</span></code>.</p>
+<p>Compare this with the ArcGIS workflow. The buffer, overlay, and area steps are the same. What changed is where they run and who controls them.</p>
+</section>
+<section id="try-turf-right-here">
+<h3><span class="section-number">11.7.4. </span>Try Turf Right Here<a class="headerlink" href="#try-turf-right-here" title="Link to this heading">#</a></h3>
+<p>The cells below run in your browser. <strong>Edit the JavaScript, then re-run the cell.</strong> You need an internet connection to load the libraries. Run this first. It sets up a helper that draws a map in a small frame.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">IPython.display</span> <span class="kn">import</span> <span class="n">HTML</span><span class="p">,</span> <span class="n">display</span>
+<span class="kn">import</span> <span class="nn">html</span> <span class="k">as</span> <span class="nn">_html</span>
+
+<span class="c1"># Libraries load from a CDN inside each frame. Versions match the demo repository.</span>
+<span class="n">MAPLIBRE_CSS</span> <span class="o">=</span> <span class="s2">&quot;https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.css&quot;</span>
+<span class="n">MAPLIBRE_JS</span>  <span class="o">=</span> <span class="s2">&quot;https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.mjs&quot;</span>
+<span class="n">TURF_JS</span>      <span class="o">=</span> <span class="s2">&quot;https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js&quot;</span>
+
+<span class="k">def</span> <span class="nf">turf_demo</span><span class="p">(</span><span class="n">js</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">480</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Draw a MapLibre + Turf example in its own frame.</span>
+<span class="sd">    js   : JavaScript to run. The map container has id=&quot;map&quot;.</span>
+<span class="sd">           The variables `maplibregl` and `turf` are ready to use.</span>
+<span class="sd">    body : optional HTML placed above the map (for example, a slider).&quot;&quot;&quot;</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&#39;utf-8&#39;&gt;&quot;</span>
+            <span class="s2">&quot;&lt;link rel=&#39;stylesheet&#39; href=&#39;&quot;</span> <span class="o">+</span> <span class="n">MAPLIBRE_CSS</span> <span class="o">+</span> <span class="s2">&quot;&#39;&gt;&quot;</span>
+            <span class="s2">&quot;&lt;style&gt;body{margin:8px;font-family:Arial,sans-serif;font-size:14px}&quot;</span>
+            <span class="s2">&quot;#map{height:340px;margin-top:6px}input[type=range]</span><span class="si">{width:100%}</span><span class="s2">&lt;/style&gt;&quot;</span>
+            <span class="s2">&quot;&lt;/head&gt;&lt;body&gt;&quot;</span> <span class="o">+</span> <span class="n">body</span> <span class="o">+</span> <span class="s2">&quot;&lt;div id=&#39;map&#39;&gt;&lt;/div&gt;&quot;</span>
+            <span class="s2">&quot;&lt;script src=&#39;&quot;</span> <span class="o">+</span> <span class="n">TURF_JS</span> <span class="o">+</span> <span class="s2">&quot;&#39;&gt;&lt;/script&gt;&quot;</span>
+            <span class="s2">&quot;&lt;script type=&#39;module&#39;&gt;&quot;</span>
+            <span class="s2">&quot;import * as maplibregl from &#39;&quot;</span> <span class="o">+</span> <span class="n">MAPLIBRE_JS</span> <span class="o">+</span> <span class="s2">&quot;&#39;;</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="o">+</span> <span class="n">js</span> <span class="o">+</span> <span class="s2">&quot;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;&quot;</span><span class="p">)</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="n">_html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s1">&#39;&lt;iframe srcdoc=&quot;&#39;</span> <span class="o">+</span> <span class="n">src</span> <span class="o">+</span> <span class="s1">&#39;&quot; width=&quot;100%&quot; height=&quot;&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">height</span><span class="p">)</span> <span class="o">+</span>
+                 <span class="s1">&#39;&quot; style=&quot;border:1px solid #999;&quot;&gt;&lt;/iframe&gt;&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="step-1-buffer-a-point">
+<h4><span class="section-number">11.7.4.1. </span>Step 1: Buffer a Point<a class="headerlink" href="#step-1-buffer-a-point" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">turf.point</span></code> makes a point. <code class="docutils literal notranslate"><span class="pre">turf.buffer</span></code> grows it into a circle. Remember that GeoJSON order is <strong>[longitude, latitude]</strong>, which is the reverse of how most people say it out loud.</p>
+<p><strong>Try it:</strong> change <code class="docutils literal notranslate"><span class="pre">50</span></code> to <code class="docutils literal notranslate"><span class="pre">10</span></code>, change <code class="docutils literal notranslate"><span class="pre">kilometers</span></code> to <code class="docutils literal notranslate"><span class="pre">miles</span></code>, or swap in a new coordinate.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">point_js</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">const point = turf.point([-108.2833, 32.7764]);              // [longitude, latitude]</span>
+<span class="s2">const buffered = turf.buffer(point, 50, { units: &#39;kilometers&#39; });</span>
+
+<span class="s2">const map = new maplibregl.Map({</span>
+<span class="s2">  container: &#39;map&#39;,</span>
+<span class="s2">  style: &#39;https://tiles.openfreemap.org/styles/bright&#39;,</span>
+<span class="s2">  bounds: turf.bbox(buffered),</span>
+<span class="s2">  fitBoundsOptions: { padding: 40 }</span>
+<span class="s2">});</span>
+
+<span class="s2">map.on(&#39;load&#39;, () =&gt; {</span>
+<span class="s2">  map.addSource(&#39;buffer&#39;, { type: &#39;geojson&#39;, data: buffered });</span>
+<span class="s2">  map.addSource(&#39;point&#39;,  { type: &#39;geojson&#39;, data: point });</span>
+<span class="s2">  map.addLayer({ id: &#39;buffer&#39;, type: &#39;fill&#39;, source: &#39;buffer&#39;,</span>
+<span class="s2">                 paint: { &#39;fill-color&#39;: &#39;#d62828&#39;, &#39;fill-opacity&#39;: 0.2 } });</span>
+<span class="s2">  map.addLayer({ id: &#39;point&#39;, type: &#39;circle&#39;, source: &#39;point&#39;,</span>
+<span class="s2">                 paint: { &#39;circle-radius&#39;: 5, &#39;circle-color&#39;: &#39;#000&#39; } });</span>
+<span class="s2">});</span>
+<span class="s2">&quot;&quot;&quot;</span>
+<span class="n">turf_demo</span><span class="p">(</span><span class="n">point_js</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/giss-366/giss-366/.venv/lib/python3.12/site-packages/IPython/core/display.py:431: UserWarning: Consider using IPython.display.IFrame instead
+  warnings.warn(&quot;Consider using IPython.display.IFrame instead&quot;)
+</pre></div>
+</div>
+<div class="output text_html"><iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&#x27;utf-8&#x27;&gt;&lt;link rel=&#x27;stylesheet&#x27; href=&#x27;https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.css&#x27;&gt;&lt;style&gt;body{margin:8px;font-family:Arial,sans-serif;font-size:14px}#map{height:340px;margin-top:6px}input[type=range]{width:100%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div id=&#x27;map&#x27;&gt;&lt;/div&gt;&lt;script src=&#x27;https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js&#x27;&gt;&lt;/script&gt;&lt;script type=&#x27;module&#x27;&gt;import * as maplibregl from &#x27;https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.mjs&#x27;;
+
+const point = turf.point([-108.2833, 32.7764]);              // [longitude, latitude]
+const buffered = turf.buffer(point, 50, { units: &#x27;kilometers&#x27; });
+
+const map = new maplibregl.Map({
+  container: &#x27;map&#x27;,
+  style: &#x27;https://tiles.openfreemap.org/styles/bright&#x27;,
+  bounds: turf.bbox(buffered),
+  fitBoundsOptions: { padding: 40 }
+});
+
+map.on(&#x27;load&#x27;, () =&gt; {
+  map.addSource(&#x27;buffer&#x27;, { type: &#x27;geojson&#x27;, data: buffered });
+  map.addSource(&#x27;point&#x27;,  { type: &#x27;geojson&#x27;, data: point });
+  map.addLayer({ id: &#x27;buffer&#x27;, type: &#x27;fill&#x27;, source: &#x27;buffer&#x27;,
+                 paint: { &#x27;fill-color&#x27;: &#x27;#d62828&#x27;, &#x27;fill-opacity&#x27;: 0.2 } });
+  map.addLayer({ id: &#x27;point&#x27;, type: &#x27;circle&#x27;, source: &#x27;point&#x27;,
+                 paint: { &#x27;circle-radius&#x27;: 5, &#x27;circle-color&#x27;: &#x27;#000&#x27; } });
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" width="100%" height="400" style="border:1px solid #999;"></iframe></div></div>
+</div>
+<p><strong>You should see:</strong> a circle about 50 km wide on the map, with a dot at its center.</p>
+<p><strong>Answer for yourself:</strong> which line is the Turf analysis, and which lines are MapLibre drawing the result?</p>
+</section>
+<section id="step-2-buffer-clip-and-measure">
+<h4><span class="section-number">11.7.4.2. </span>Step 2: Buffer, Clip, and Measure<a class="headerlink" href="#step-2-buffer-clip-and-measure" title="Link to this heading">#</a></h4>
+<p>This cell is a short version of Example 4. A slider sets the buffer width. Turf buffers the stream, clips the buffer to the parcel, and measures the acres. The parcel and stream are made up for teaching.</p>
+<p><strong>Try it:</strong> change the slider range in the HTML (<code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code>), or change the stream coordinates and watch the acres change.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">slider_body</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">&lt;label&gt;&lt;strong&gt;Buffer width:&lt;/strong&gt; &lt;span id=&quot;w&quot;&gt;30 m&lt;/span&gt;&lt;/label&gt;</span>
+<span class="s2">&lt;input type=&quot;range&quot; id=&quot;slider&quot; min=&quot;0&quot; max=&quot;200&quot; step=&quot;5&quot; value=&quot;30&quot;&gt;</span>
+<span class="s2">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;</span>
+<span class="s2">&quot;&quot;&quot;</span>
+
+<span class="n">clip_js</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">const parcel = turf.polygon([[</span>
+<span class="s2">  [-108.1358, 32.7065], [-108.1067, 32.7065], [-108.1067, 32.6911],</span>
+<span class="s2">  [-108.1358, 32.6911], [-108.1358, 32.7065]</span>
+<span class="s2">]]);</span>
+<span class="s2">const stream = turf.lineString([</span>
+<span class="s2">  [-108.1202, 32.7098], [-108.1190, 32.7075], [-108.1171, 32.7045],</span>
+<span class="s2">  [-108.1154, 32.6996], [-108.1137, 32.6926], [-108.1113, 32.6864]</span>
+<span class="s2">]);</span>
+
+<span class="s2">const SQ_METERS_PER_ACRE = 4046.86;</span>
+<span class="s2">const parcelAcres = turf.area(parcel) / SQ_METERS_PER_ACRE;</span>
+<span class="s2">const EMPTY = turf.featureCollection([]);</span>
+
+<span class="s2">const map = new maplibregl.Map({</span>
+<span class="s2">  container: &#39;map&#39;,</span>
+<span class="s2">  style: &#39;https://tiles.openfreemap.org/styles/liberty&#39;,</span>
+<span class="s2">  bounds: turf.bbox(parcel),</span>
+<span class="s2">  fitBoundsOptions: { padding: 30 }</span>
+<span class="s2">});</span>
+
+<span class="s2">function runAnalysis(width) {</span>
+<span class="s2">  if (width &lt;= 0) return null;                                    // a 0 m buffer has no area</span>
+<span class="s2">  const fullBuffer = turf.buffer(stream, width, { units: &#39;meters&#39; });</span>
+<span class="s2">  // Turf v7: intersect takes ONE featureCollection. It returns null if nothing overlaps.</span>
+<span class="s2">  return turf.intersect(turf.featureCollection([parcel, fullBuffer]));</span>
+<span class="s2">}</span>
+
+<span class="s2">function update() {</span>
+<span class="s2">  const width = Number(document.getElementById(&#39;slider&#39;).value);</span>
+<span class="s2">  const clipped = runAnalysis(width);</span>
+<span class="s2">  map.getSource(&#39;clipped&#39;).setData(clipped || EMPTY);</span>
+<span class="s2">  const acres = clipped ? turf.area(clipped) / SQ_METERS_PER_ACRE : 0;</span>
+<span class="s2">  document.getElementById(&#39;w&#39;).textContent = width + &#39; m&#39;;</span>
+<span class="s2">  document.getElementById(&#39;out&#39;).innerHTML =</span>
+<span class="s2">    &#39;Buffer inside parcel: &lt;strong&gt;&#39; + acres.toFixed(2) + &#39; acres&lt;/strong&gt; of &#39; +</span>
+<span class="s2">    parcelAcres.toFixed(2) + &#39; acres&#39;;</span>
+<span class="s2">}</span>
+
+<span class="s2">map.on(&#39;load&#39;, () =&gt; {</span>
+<span class="s2">  map.addSource(&#39;parcel&#39;,  { type: &#39;geojson&#39;, data: parcel });</span>
+<span class="s2">  map.addSource(&#39;stream&#39;,  { type: &#39;geojson&#39;, data: stream });</span>
+<span class="s2">  map.addSource(&#39;clipped&#39;, { type: &#39;geojson&#39;, data: EMPTY });</span>
+<span class="s2">  map.addLayer({ id: &#39;clipped&#39;, type: &#39;fill&#39;, source: &#39;clipped&#39;,</span>
+<span class="s2">                 paint: { &#39;fill-color&#39;: &#39;#2e8b57&#39;, &#39;fill-opacity&#39;: 0.55 } });</span>
+<span class="s2">  map.addLayer({ id: &#39;parcel-line&#39;, type: &#39;line&#39;, source: &#39;parcel&#39;,</span>
+<span class="s2">                 paint: { &#39;line-color&#39;: &#39;#c0392b&#39;, &#39;line-width&#39;: 2.5 } });</span>
+<span class="s2">  map.addLayer({ id: &#39;stream-line&#39;, type: &#39;line&#39;, source: &#39;stream&#39;,</span>
+<span class="s2">                 paint: { &#39;line-color&#39;: &#39;#1f78b4&#39;, &#39;line-width&#39;: 3 } });</span>
+<span class="s2">  update();</span>
+<span class="s2">});</span>
+
+<span class="s2">document.getElementById(&#39;slider&#39;).addEventListener(&#39;input&#39;, update);</span>
+<span class="s2">&quot;&quot;&quot;</span>
+<span class="n">turf_demo</span><span class="p">(</span><span class="n">clip_js</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">slider_body</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">520</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&#x27;utf-8&#x27;&gt;&lt;link rel=&#x27;stylesheet&#x27; href=&#x27;https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.css&#x27;&gt;&lt;style&gt;body{margin:8px;font-family:Arial,sans-serif;font-size:14px}#map{height:340px;margin-top:6px}input[type=range]{width:100%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;label&gt;&lt;strong&gt;Buffer width:&lt;/strong&gt; &lt;span id=&quot;w&quot;&gt;30 m&lt;/span&gt;&lt;/label&gt;
+&lt;input type=&quot;range&quot; id=&quot;slider&quot; min=&quot;0&quot; max=&quot;200&quot; step=&quot;5&quot; value=&quot;30&quot;&gt;
+&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
+&lt;div id=&#x27;map&#x27;&gt;&lt;/div&gt;&lt;script src=&#x27;https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js&#x27;&gt;&lt;/script&gt;&lt;script type=&#x27;module&#x27;&gt;import * as maplibregl from &#x27;https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.mjs&#x27;;
+
+const parcel = turf.polygon([[
+  [-108.1358, 32.7065], [-108.1067, 32.7065], [-108.1067, 32.6911],
+  [-108.1358, 32.6911], [-108.1358, 32.7065]
+]]);
+const stream = turf.lineString([
+  [-108.1202, 32.7098], [-108.1190, 32.7075], [-108.1171, 32.7045],
+  [-108.1154, 32.6996], [-108.1137, 32.6926], [-108.1113, 32.6864]
+]);
+
+const SQ_METERS_PER_ACRE = 4046.86;
+const parcelAcres = turf.area(parcel) / SQ_METERS_PER_ACRE;
+const EMPTY = turf.featureCollection([]);
+
+const map = new maplibregl.Map({
+  container: &#x27;map&#x27;,
+  style: &#x27;https://tiles.openfreemap.org/styles/liberty&#x27;,
+  bounds: turf.bbox(parcel),
+  fitBoundsOptions: { padding: 30 }
+});
+
+function runAnalysis(width) {
+  if (width &lt;= 0) return null;                                    // a 0 m buffer has no area
+  const fullBuffer = turf.buffer(stream, width, { units: &#x27;meters&#x27; });
+  // Turf v7: intersect takes ONE featureCollection. It returns null if nothing overlaps.
+  return turf.intersect(turf.featureCollection([parcel, fullBuffer]));
+}
+
+function update() {
+  const width = Number(document.getElementById(&#x27;slider&#x27;).value);
+  const clipped = runAnalysis(width);
+  map.getSource(&#x27;clipped&#x27;).setData(clipped || EMPTY);
+  const acres = clipped ? turf.area(clipped) / SQ_METERS_PER_ACRE : 0;
+  document.getElementById(&#x27;w&#x27;).textContent = width + &#x27; m&#x27;;
+  document.getElementById(&#x27;out&#x27;).innerHTML =
+    &#x27;Buffer inside parcel: &lt;strong&gt;&#x27; + acres.toFixed(2) + &#x27; acres&lt;/strong&gt; of &#x27; +
+    parcelAcres.toFixed(2) + &#x27; acres&#x27;;
+}
+
+map.on(&#x27;load&#x27;, () =&gt; {
+  map.addSource(&#x27;parcel&#x27;,  { type: &#x27;geojson&#x27;, data: parcel });
+  map.addSource(&#x27;stream&#x27;,  { type: &#x27;geojson&#x27;, data: stream });
+  map.addSource(&#x27;clipped&#x27;, { type: &#x27;geojson&#x27;, data: EMPTY });
+  map.addLayer({ id: &#x27;clipped&#x27;, type: &#x27;fill&#x27;, source: &#x27;clipped&#x27;,
+                 paint: { &#x27;fill-color&#x27;: &#x27;#2e8b57&#x27;, &#x27;fill-opacity&#x27;: 0.55 } });
+  map.addLayer({ id: &#x27;parcel-line&#x27;, type: &#x27;line&#x27;, source: &#x27;parcel&#x27;,
+                 paint: { &#x27;line-color&#x27;: &#x27;#c0392b&#x27;, &#x27;line-width&#x27;: 2.5 } });
+  map.addLayer({ id: &#x27;stream-line&#x27;, type: &#x27;line&#x27;, source: &#x27;stream&#x27;,
+                 paint: { &#x27;line-color&#x27;: &#x27;#1f78b4&#x27;, &#x27;line-width&#x27;: 3 } });
+  update();
+});
+
+document.getElementById(&#x27;slider&#x27;).addEventListener(&#x27;input&#x27;, update);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" width="100%" height="520" style="border:1px solid #999;"></iframe></div></div>
+</div>
+<p><strong>You should see:</strong> a green strip along the stream that grows as you drag the slider, and an acre count that changes with it.</p>
+<p><strong>Answer for yourself:</strong> at what width does the protected area stop growing at the same rate? Why does the green strip stop at the parcel edge?</p>
+</section>
+<section id="break-it-on-purpose">
+<h4><span class="section-number">11.7.4.3. </span>Break It on Purpose<a class="headerlink" href="#break-it-on-purpose" title="Link to this heading">#</a></h4>
+<p>A deliberate error teaches you to read the Console. In the stream data, swap the two numbers in one coordinate, for example change <code class="docutils literal notranslate"><span class="pre">[-108.1190,</span> <span class="pre">32.7075]</span></code> to <code class="docutils literal notranslate"><span class="pre">[32.7075,</span> <span class="pre">-108.1190]</span></code>. Re-run the cell. The line jumps to the wrong part of the world. Which of the <strong>three questions</strong> explains it? Put it back and confirm the map works again.</p>
+</section>
+</section>
+<section id="common-turf-problems">
+<h3><span class="section-number">11.7.5. </span>Common Turf Problems<a class="headerlink" href="#common-turf-problems" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The page is blank</p></td>
+<td><p>Open the Console (<code class="docutils literal notranslate"><span class="pre">F12</span></code>). Also use Live Preview in VS Code. Do not double-click the file</p></td>
+</tr>
+<tr class="row-odd"><td><p>The map loads but nothing draws near the parcel</p></td>
+<td><p>Coordinates are in the wrong order. GeoJSON is always <code class="docutils literal notranslate"><span class="pre">[longitude,</span> <span class="pre">latitude]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">intersect</span></code> returns the wrong thing or errors</p></td>
+<td><p>Older examples (and some AI answers) pass two shapes. Turf <strong>v7</strong> takes <strong>one</strong> <code class="docutils literal notranslate"><span class="pre">featureCollection</span></code> with both shapes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Cannot</span> <span class="pre">read</span> <span class="pre">properties</span> <span class="pre">of</span> <span class="pre">null</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turf.intersect</span></code> returns <code class="docutils literal notranslate"><span class="pre">null</span></code> when shapes do not overlap. Keep the safety check</p></td>
+</tr>
+<tr class="row-even"><td><p>The results box does not change after your edit</p></td>
+<td><p>The edit is outside the backtick template string, or <code class="docutils literal notranslate"><span class="pre">${</span> <span class="pre">}</span></code> is missing around a variable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Works locally, but the live page is blank</p></td>
+<td><p>Check the Pages settings on GitHub and the Console on the live URL</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="publishing-with-github-pages-optional">
+<h3><span class="section-number">11.7.6. </span>Publishing with GitHub Pages (Optional)<a class="headerlink" href="#publishing-with-github-pages-optional" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Commit and push your changes from VS Code.</p></li>
+<li><p>On GitHub, open <strong>Settings</strong>, then <strong>Pages</strong>. Set the source to <strong>Deploy from a branch</strong>, choose <code class="docutils literal notranslate"><span class="pre">main</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">(root)</span></code>, and save.</p></li>
+<li><p>Wait a minute or two. Add the file name to the end of the URL, or rename your file to <code class="docutils literal notranslate"><span class="pre">index.html</span></code>.</p></li>
+<li><p>Test it in a private window.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="assumptions-built-into-every-choice">
+<h2><span class="section-number">11.8. </span>Assumptions Built into Every Choice<a class="headerlink" href="#assumptions-built-into-every-choice" title="Link to this heading">#</a></h2>
+<p>An analysis can be correct and still mislead. Each setting you pick carries an assumption, and the assumption decides who is seen and who is missed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Choice</p></th>
+<th class="head"><p>Assumption inside it</p></th>
+<th class="head"><p>Who might be left out or misrepresented</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>A 1.5 km search distance</strong></p></td>
+<td><p>Seeds spread only a short way from a campground</p></td>
+<td><p>Campers who travel farther, and places just outside the line</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>A “known range” layer</strong></p></td>
+<td><p>Presence is the same as abundance</p></td>
+<td><p>A site with a few plants looks the same as a site covered in them</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>An income cutoff or redlining grades (Parks tutorial)</strong></p></td>
+<td><p>Past or simple measures show current need</p></td>
+<td><p>Neighborhoods that sit near the line</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>A buffer width (Turf)</strong></p></td>
+<td><p>One width fits every stream and every landowner</p></td>
+<td><p>Small streams, and owners with different goals</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice that the tussock layer shows where the plant is <strong>known to occur</strong>. It does not show how much grows there. So a bar chart of hectares can look more exact than the data really is. This is the caution you add to the text box in your Lab 10 app.</p>
+<p><strong>Think about it:</strong> the tool gave you a number. What makes the number trustworthy, and who should be able to check it?</p>
+</section>
+<hr class="docutils" />
+<section id="lab-10-spatial-analysis-with-web-gis">
+<h2><span class="section-number">11.9. </span>Lab 10: Spatial Analysis with Web GIS<a class="headerlink" href="#lab-10-spatial-analysis-with-web-gis" title="Link to this heading">#</a></h2>
+<p>In Lab 10 you run one analysis in ArcGIS Online, build a small web app around it, and test how the result changes with a new setting. The Turf.js parts are optional.</p>
+<section id="the-steps">
+<h3><span class="section-number">11.9.1. </span>The Steps<a class="headerlink" href="#the-steps" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>What you do</p></th>
+<th class="head"><p>Required?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Step 1: Ask</strong></p></td>
+<td><p>Write your first-pass predictions before you build. Will the tussock amount be similar across campgrounds? What happens as the distance grows?</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Part A</strong></p></td>
+<td><p>Follow the Esri tutorial <a class="reference external" href="https://learn.arcgis.com/en/projects/solve-a-spatial-problem/arcgis-online/">Solve a spatial problem</a> through the bar chart. Name outputs with your initials. Then build an app named <strong>Lab10_&lt;your initials&gt;</strong> with a map, a chart, and a text box</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Part B</strong></p></td>
+<td><p>Rerun the analysis with a second distance. Record the distance, estimated credits, and the result for one campground in a table</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Part C</strong></p></td>
+<td><p>Explore the Turf.js demo files and customize Example 4</p></td>
+<td><p>Optional</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Part D</strong></p></td>
+<td><p>Publish your Turf page with GitHub Pages</p></td>
+<td><p>Optional</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An alternate Part A uses the Esri tutorial <a class="reference external" href="https://learn.arcgis.com/en/projects/use-map-analysis-tools-to-develop-parks-equitably/">Use map analysis tools to develop parks equitably</a>. It uses filters, <strong>Create Buffers</strong>, and <strong>Overlay Layers</strong>, and ends with a Sidebar Instant App.</p>
+</section>
+<section id="part-a-checkpoints">
+<h3><span class="section-number">11.9.2. </span>Part A Checkpoints<a class="headerlink" href="#part-a-checkpoints" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Checkpoint</p></th>
+<th class="head"><p>You should see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. Open and save a copy</strong></p></td>
+<td><p>Your own copy of the map with campgrounds and the tussock range</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Summarize Nearby</strong></p></td>
+<td><p>A new result layer. Click <strong>Estimate credits</strong> first and write the number down</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. Bar chart</strong></p></td>
+<td><p>A readable chart comparing campgrounds</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. Web app</strong></p></td>
+<td><p>A published app with the map, chart, and a text box that explains the chart, offers a hypothesis, and includes <strong>one caution</strong> about how the result could be misread</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When you share, confirm that the app <strong>and</strong> the web map behind it are shared at the same level.</p>
+</section>
+<section id="what-to-turn-in">
+<h3><span class="section-number">11.9.3. </span>What to Turn In<a class="headerlink" href="#what-to-turn-in" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>The link to your published app</p></li>
+<li><p>Your Esri parameter test table</p></li>
+<li><p>A reflection of about 250 words that covers:</p>
+<ul class="simple">
+<li><p>Where the analysis ran and what your app lets a viewer do</p></li>
+<li><p>What the parameter test showed and how it could guide a decision</p></li>
+<li><p>What the credit estimate says about cost, and when open source might be a better fit</p></li>
+<li><p>One assumption built into a choice, and who could be left out or misrepresented</p></li>
+</ul>
+</li>
+<li><p>Optional: your GitHub Pages link and Turf parameter table</p></li>
+</ol>
+</section>
+<section id="ai-policy">
+<h3><span class="section-number">11.9.4. </span>AI Policy<a class="headerlink" href="#ai-policy" title="Link to this heading">#</a></h3>
+<p>Lab 10 uses <strong>AI Level 2</strong>. You may use AI to help troubleshoot and debug, such as pasting a console error to ask what it means. AI agents may not complete GIS tasks for you, and all code and written responses must stay your own.</p>
+</section>
+<section id="field-notes-for-troubleshooting">
+<h3><span class="section-number">11.9.5. </span>Field Notes for Troubleshooting<a class="headerlink" href="#field-notes-for-troubleshooting" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>The analysis tools are grayed out.</strong> Your account may not have a Publisher role. Tell Alex right away.</p></li>
+<li><p><strong>The chart looks messy.</strong> Check the title and axis labels, and sort the bars if it helps.</p></li>
+<li><p><strong>Your app works for you but not for others.</strong> Open it in a private window. Then check that the web map and the result layer are shared at the same level as the app.</p></li>
+<li><p><strong>Your results look strange.</strong> Return to the three questions: what went in, what operation changed it, and where it was calculated.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="final-project-check-in">
+<h2><span class="section-number">11.10. </span>Final Project Check-In<a class="headerlink" href="#final-project-check-in" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Due</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Part 1:</strong> Ask and collect data</p></td>
+<td><p>Sun 11/15</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Part 2:</strong> Visualize and prototype</p></td>
+<td><p>Fri 11/20</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Part 3:</strong> Analyze (run at least 2 GIS tools, make final maps, a graph, and a summary table; write Results, Error Analysis, and an abstract)</p></td>
+<td><p>Thu 12/3</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Part 4:</strong> Create and share (recommendation, trade-offs, peer comments, and the technical report)</p></td>
+<td><p>Part 4a and 4b, see Canvas</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Week 13 (next week):</strong> There is no class on Tuesday or Thursday. Book a 30-minute project consultation with Alex and bring a draft of your Part 1 worksheet. The booking link is in the Canvas announcement.</p>
+<p>The analysis tools from this week, whether Esri or Turf, can serve your final project.</p>
+<section id="exit-ticket">
+<h3><span class="section-number">11.10.1. </span>Exit Ticket<a class="headerlink" href="#exit-ticket" title="Link to this heading">#</a></h3>
+<p>Share in chat or aloud:</p>
+<ul class="simple">
+<li><p>One thing you are excited about</p></li>
+<li><p>A question or wondering you have</p></li>
+<li><p>How these skills might change your practice in the future</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="readings-resources">
+<h2><span class="section-number">11.11. </span>Readings &amp; Resources<a class="headerlink" href="#readings-resources" title="Link to this heading">#</a></h2>
+<section id="for-lab-10">
+<h3><span class="section-number">11.11.1. </span>For Lab 10<a class="headerlink" href="#for-lab-10" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The Lab 10 page on the course website: instructions, rubric, and due date</p></li>
+<li><p><a class="reference external" href="https://learn.arcgis.com/en/projects/solve-a-spatial-problem/arcgis-online/">Esri tutorial: Solve a spatial problem</a></p></li>
+<li><p><a class="reference external" href="https://learn.arcgis.com/en/projects/use-map-analysis-tools-to-develop-parks-equitably/">Esri tutorial: Use map analysis tools to develop parks equitably</a> (alternate)</p></li>
+<li><p><a class="reference external" href="https://github.com/asivitskis/GISS366-Turfjs-MapLibre-Demo">Lab 10 Turf.js and MapLibre template repository</a> (optional)</p></li>
+</ul>
+</section>
+<section id="examples-from-this-week">
+<h3><span class="section-number">11.11.2. </span>Examples from This Week<a class="headerlink" href="#examples-from-this-week" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://river-runner.samlearner.com/">River Runner</a> and <a class="reference external" href="https://www.mapbox.com/blog/river-runner-how-i-built-it">how it was built</a></p></li>
+<li><p><a class="reference external" href="https://asivitskis.github.io/GISS366-Turfjs-MapLibre-Demo/turf_ex4_buffer_app.html">Example 4: Riparian Buffer Explorer</a></p></li>
+</ul>
+</section>
+<section id="finding-analysis-tools">
+<h3><span class="section-number">11.11.3. </span>Finding Analysis Tools<a class="headerlink" href="#finding-analysis-tools" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.esri.com/about/newsroom/arcnews/map-viewer-in-arcgis-online-gets-new-spatial-analysis-tools">New spatial analysis tools in Map Viewer</a></p></li>
+<li><p><a class="reference external" href="https://pro.arcgis.com/en/pro-app/3.5/help/analysis/geoprocessing/basics/find-geoprocessing-tools.htm">Find geoprocessing tools (ArcGIS Pro)</a></p></li>
+<li><p><a class="reference external" href="https://learn.arcgis.com/en/paths/data-analysis/">Learn ArcGIS: Data analysis path</a></p></li>
+</ul>
+</section>
+<section id="code-references">
+<h3><span class="section-number">11.11.4. </span>Code References<a class="headerlink" href="#code-references" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://turfjs.org/">Turf.js documentation</a></p></li>
+<li><p><a class="reference external" href="https://maplibre.org/maplibre-gl-js/docs/">MapLibre GL JS documentation</a></p></li>
+<li><p><a class="reference external" href="https://geojson.io/">geojson.io</a>: draw shapes and see their coordinates. It helps with the break-it exercise</p></li>
+</ul>
+<hr class="docutils" />
+<p><em>Attribution: This page summarizes ideas from the textbook</em> Getting to Know Web GIS <em>(fifth edition), Esri tutorials and documentation, and the Turf.js and MapLibre documentation, and points to them for the full explanations. The demo data comes from the New Mexico Resource Geographic Information System (RGIS). The point buffer example follows the Turf.js buffer documentation. This page is an independent teaching resource and is not affiliated with or endorsed by Esri, Mapbox, Turf.js, or MapLibre.</em></p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "asivitskis/giss-366",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./book/create"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="11_spatiotemporal_data.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Spatiotemporal Data</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../labs/instructions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Submission Instructions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">11.1. Learning Objectives</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-week-at-a-glance">11.1.1. The Week at a Glance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-use-this-page">11.1.2. How to Use This Page</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-tracing-source-to-sink">11.2. Warm-Up: Tracing Source to Sink</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#three-tasks">11.2.1. Three Tasks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-was-river-runner-built">11.2.2. How Was River Runner Built?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#web-gis-is-more-than-mapping">11.3. Web GIS Is More Than Mapping</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-analysis-and-spatial-data-science">11.3.1. Spatial Analysis and Spatial Data Science</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-do-the-tools-live">11.3.2. Where Do the Tools Live?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arcgis-online-tools-and-custom-tools-in-enterprise">11.3.3. ArcGIS Online Tools and Custom Tools in Enterprise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-living-atlas-helps">11.3.4. The Living Atlas Helps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-four-step-workflow-in-arcgis-online">11.3.5. The Four-Step Workflow in ArcGIS Online</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geoai-and-machine-learning">11.4. GeoAI and Machine Learning</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-studies">11.4.1. Case Studies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ethical-questions">11.4.2. Ethical Questions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-modeling-and-cartographic-models">11.5. Spatial Modeling and Cartographic Models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scenario-1-invasive-species-mapping">11.5.1. Scenario 1: Invasive Species Mapping</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#this-is-a-spatial-modeling-problem">11.5.2. This Is a Spatial Modeling Problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-esri-solves-it-summarize-nearby">11.5.3. How Esri Solves It: Summarize Nearby</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parameter-test">11.5.4. The Parameter Test</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scenario-2-conservation-planning">11.5.5. Scenario 2: Conservation Planning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-find-the-right-analysis-tool">11.5.6. How to Find the Right Analysis Tool</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-big-idea-where-did-the-analysis-run">11.6. The Big Idea: Where Did the Analysis Run?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-costs-of-spatial-analysis">11.6.1. The Costs of Spatial Analysis</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#turf-js-analysis-in-the-browser">11.7. Turf.js: Analysis in the Browser</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#esri-tools-and-their-turf-matches">11.7.1. Esri Tools and Their Turf Matches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-four-demo-files">11.7.2. The Four Demo Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-example-4-by-its-five-steps">11.7.3. Reading Example 4 by Its Five Steps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-turf-right-here">11.7.4. Try Turf Right Here</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-buffer-a-point">11.7.4.1. Step 1: Buffer a Point</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-buffer-clip-and-measure">11.7.4.2. Step 2: Buffer, Clip, and Measure</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#break-it-on-purpose">11.7.4.3. Break It on Purpose</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-turf-problems">11.7.5. Common Turf Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#publishing-with-github-pages-optional">11.7.6. Publishing with GitHub Pages (Optional)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assumptions-built-into-every-choice">11.8. Assumptions Built into Every Choice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-10-spatial-analysis-with-web-gis">11.9. Lab 10: Spatial Analysis with Web GIS</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-steps">11.9.1. The Steps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-a-checkpoints">11.9.2. Part A Checkpoints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-turn-in">11.9.3. What to Turn In</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-policy">11.9.4. AI Policy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#field-notes-for-troubleshooting">11.9.5. Field Notes for Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#final-project-check-in">11.10. Final Project Check-In</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exit-ticket">11.10.1. Exit Ticket</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#readings-resources">11.11. Readings &amp; Resources</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for-lab-10">11.11.1. For Lab 10</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-from-this-week">11.11.2. Examples from This Week</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-analysis-tools">11.11.3. Finding Analysis Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-references">11.11.4. Code References</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Alex Sivitskis
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
